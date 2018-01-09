@@ -6,7 +6,7 @@ Wszystkie żądania do API wysyłamy POST-em z nagłówkiem "application/json".
 
 ## Zamówienia
 
-#### `order/add` - dodanie zamówienia
+### `order/add` - dodanie zamówienia
 
 Dodanie zamówienia do Subiekta do listy "Zamówienia od klientów". Wywołanie automatycznie tworzy zamówienie oraz sprawdza w bazie kontrahentów oraz towarowej czy istnieją rekordy o podanych "Symbolach". W przypadku gdy istnieje kontrahent o podanym symbolu lub NIP-ie zostaje od przypisany do zamówienia. W przypadku braku kontrahent jest automatycznie tworzony i dodawany bazy kontrahentów. W przypadku towarów również dana pozycja produktowa może zostać utworzona w przypadku jej braku lecz wymaga to ustawieniu parametru `create_product_if_not_exists`.
 
@@ -106,10 +106,16 @@ Zwracany jest status `success` w przypadku jakiegokolwiek błędu jest zwracany 
 **Uwaga** - zwracane statusy błędów ze Sfery są czasami nieczytelne i trzeba sięgnąć do logu API. W logu można odczytać w jakiej linii kodu PHP nastąpił wyjątek i na podstawie tej informacji można zidentyfikować w kodzie PHP miejsce dla którego obiekt COM-owy Sfery GT rzucił wyjątek. Tak na chwilę obecną można przeprowadzić debuging i podjąć próby diagnozy problemu.
 
 ````
+{
+    "state": "success",
+    "data": {
+        "order_ref": "ZK 355/01/2018"
+    }
+}
 ````
 
 
-#### `order/makesaledoc` - przetworzenie zamówienia na dokument sprzedaży.
+### `order/makesaledoc` - przetworzenie zamówienia na dokument sprzedaży.
 Wywołanie wykonuje przetworzenie zamówienia na dokument sprzedaży. Jeśli kontrahentem była to osoba fizyczna jest tworzony paragon imienny PAi. W przypadku gdy kontrahentem jest firma to zamówienie zostaje przetworzone w fakturę sprzedaży FS. 
 
 Istotne jest to, że jeśli nie ma dostępnego towaru na stanie magazynowym dokument sprzedaży nie zostanie utworzony. 
@@ -143,7 +149,15 @@ Istotne jest to, że jeśli nie ma dostępnego towaru na stanie magazynowym doku
  
 * **Poprawna odpowiedź** 
 
-
+Gdy dokument sprzedaży zostanie utworzony można się spodziewać odpowiedzi typu jak poniżej.
+````
+{
+    "state": "success",
+    "data": {
+        "doc_ref": "PA 233/01/2018"
+    }
+}
+````
 
 * **Błędna odpowiedź** 
 
@@ -160,7 +174,7 @@ W przypadku gdy zamówienie przewyższa stany dostępne magazynowe zostanie wyge
 ````
  
 
-#### `order/getpdf` - pobranie zamówienia w postaci dokumentu PDF.
+### `order/getpdf` - pobranie zamówienia w postaci dokumentu PDF.
 Wywołanie wysyła żądanie pobrania zamówienia w postaci PDF-u. Generacja przez Subiekt i pobranie dokumentu wymaga podania numeru zamówienia.  
 
 * **URL**
@@ -189,12 +203,127 @@ Wywołanie wysyła żądanie pobrania zamówienia w postaci PDF-u. Generacja prz
         "order_ref": "ZK 151/01/2018"
 }
 ````
-* **Poprawna odpowiedź**
 
- 
 
-#### Przetworzenie zamówienia na dokument sprzedaży
+### `order/getstate` - pobranie informacji o statusie dokumentu.
+Wywołanie zwraca podstawowe statusy dokumentu typu: typ dokumentu, stan fiskalny, stan księgowy.
+
+* **URL**
+    
+    **order/getstate**
+    
+    Przykład:
+    
+    `http://127.0.0.1/api-subiekt-gt/public/api/order/getstate`
+
+* **Struktura danych**
+
+    | Nazwa | Typ | Domyślnie | Wymagane |Opis |
+    | --- | --- | --- | --- | --- |
+    |**api_key**| string | \- |**tak** | klucz api |
+    |**data**| array | | \- | **tak** | zawiera kolekcje danych dotyczących zamówienia |
+    |&nbsp;&nbsp;&nbsp;&nbsp;**order_ref** | string |- | **tak** | numer zamówienia z subiekta |
+
+
+* **Przykładowa struktura**
+
+````
+{
+    "api_key": "pc0hv61itbxbhtXYujsfdjer774kfsdasd",
+    "data": {
+        "order_ref": "ZK 151/01/2018"
+}
+````
+
+### `order/get` - pobranie informacji o dokumencie.
+Wywołanie zwraca podstawowe zwraca cały obiekt dokumentu. Jest to cały obiekt API nie z Subiekta GT. Ilość danych jest ograniczona.
+
+* **URL**
+    
+    **order/get**
+    
+    Przykład:
+    
+    `http://127.0.0.1/api-subiekt-gt/public/api/order/get`
+
+* **Struktura danych**
+
+    | Nazwa | Typ | Domyślnie | Wymagane |Opis |
+    | --- | --- | --- | --- | --- |
+    |**api_key**| string | \- |**tak** | klucz api |
+    |**data**| array | | \- | **tak** | zawiera kolekcje danych dotyczących zamówienia |
+    |&nbsp;&nbsp;&nbsp;&nbsp;**order_ref** | string |- | **tak** | numer zamówienia z subiekta |
+
+
+* **Przykładowa struktura**
+
+````
+{
+    "api_key": "pc0hv61itbxbhtXYujsfdjer774kfsdasd",
+    "data": {
+        "order_ref": "ZK 312/01/2018"
+    }
+````
+
+
+* **Przykładowa odpowiedź**
+
+````
+{
+    "state": "success",
+    "data": {
+        "products": [
+            {
+                "name": "LEKI Rękawice FUSE S MF TOUCH r.9 black",
+                "code": "4028173073672",
+                "qty": "1.0000",
+                "price": "415.6500"
+            },
+            {
+                "name": "Koszt wysyłki on-line",
+                "code": "KOSZT_WYSYLKI",
+                "qty": "1.0000",
+                "price": "3.0000"
+            }
+        ],
+        "reference": "OTDR 5453343",
+        "comments": "Płatność: Gotówka przy odbiorze, Wysyłka: Kurier DPD",
+        "customer": {
+            "ref_id": "OTDRCUST 4673456",
+            "company_name": null,
+            "tax_id": "",
+            "fullname": "Monika Nieznana",
+            "email": "monikanieznana@gazeta.pl",
+            "city": "Gdańsk",
+            "post_code": "80-865",
+            "address": "Smoleńska 666",
+            "phone": "666666666",
+            "is_company": false
+        },
+        "reservation": 1,
+        "order_ref": "ZK 312/01/2018",
+        "selling_doc": null,
+        "amount": "418.6600",
+        "paid_amount": 0,
+        "state": 7,
+        "date_of_delivery": {
+            "date": "2018-01-08 00:00:00.000000",
+            "timezone_type": 3,
+            "timezone": "Europe/Berlin"
+        },
+        "payment_comments": "",
+        "is_exists": true,
+        "gt_id": 184373
+    }
+}
+````
+## Dokumenty
+
 
 ## Towar 
+
+
+
 ## Kontrahenci
-## Dokumenty
+
+
