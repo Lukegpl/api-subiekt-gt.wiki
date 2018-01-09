@@ -204,37 +204,6 @@ Wywołanie wysyła żądanie pobrania zamówienia w postaci PDF-u. Generacja prz
 }
 ````
 
-
-### `order/getstate` - pobranie informacji o statusie dokumentu.
-Wywołanie zwraca podstawowe statusy dokumentu typu: typ dokumentu, stan fiskalny, stan księgowy.
-
-* **URL**
-    
-    **order/getstate**
-    
-    Przykład:
-    
-    `http://127.0.0.1/api-subiekt-gt/public/api/order/getstate`
-
-* **Struktura danych**
-
-    | Nazwa | Typ | Domyślnie | Wymagane |Opis |
-    | --- | --- | --- | --- | --- |
-    |**api_key**| string | \- |**tak** | klucz api |
-    |**data**| array | | \- | **tak** | zawiera kolekcje danych dotyczących zamówienia |
-    |&nbsp;&nbsp;&nbsp;&nbsp;**order_ref** | string |- | **tak** | numer zamówienia z subiekta |
-
-
-* **Przykładowa struktura**
-
-````
-{
-    "api_key": "pc0hv61itbxbhtXYujsfdjer774kfsdasd",
-    "data": {
-        "order_ref": "ZK 151/01/2018"
-}
-````
-
 ### `order/get` - pobranie informacji o dokumencie.
 Wywołanie zwraca podstawowe zwraca cały obiekt dokumentu. Jest to cały obiekt API nie z Subiekta GT. Ilość danych jest ograniczona.
 
@@ -319,6 +288,35 @@ Wywołanie zwraca podstawowe zwraca cały obiekt dokumentu. Jest to cały obiekt
 ````
 ## Dokumenty
 
+### `document/getstate` - pobranie informacji o statusie dokumentu.
+Wywołanie zwraca podstawowe statusy dokumentu typu: typ dokumentu, stan fiskalny, stan księgowy.
+
+* **URL**
+    
+    **document/getstate**
+    
+    Przykład:
+    
+    `http://127.0.0.1/api-subiekt-gt/public/api/document/getstate`
+
+* **Struktura danych**
+
+    | Nazwa | Typ | Domyślnie | Wymagane |Opis |
+    | --- | --- | --- | --- | --- |
+    |**api_key**| string | \- |**tak** | klucz api |
+    |**data**| array | | \- | **tak** | zawiera kolekcje danych dotyczących zamówienia |
+    |&nbsp;&nbsp;&nbsp;&nbsp;**doc_ref** | string |- | **tak** | numer dokuemtu z subiekta |
+
+
+* **Przykładowa struktura**
+
+````
+{
+    "api_key": "pc0hv61itbxbhtXYujsfdjer774kfsdasd",
+    "data": {
+        "doc_ref": "ZK 151/01/2018"
+}
+````
 
 ## Towar 
 
