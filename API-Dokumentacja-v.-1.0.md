@@ -305,7 +305,7 @@ Wywołanie zwraca podstawowe statusy dokumentu typu: typ dokumentu, stan fiskaln
     | --- | --- | --- | --- | --- |
     |**api_key**| string | \- |**tak** | klucz api |
     |**data**| array | | \- | **tak** | zawiera kolekcje danych dotyczących zamówienia |
-    |&nbsp;&nbsp;&nbsp;&nbsp;**doc_ref** | string |- | **tak** | numer dokuemtu z subiekta |
+    |&nbsp;&nbsp;&nbsp;&nbsp;**doc_ref** | string |- | **tak** | numer dokumentu z subiekta |
 
 
 * **Przykładowa struktura**
@@ -315,6 +315,98 @@ Wywołanie zwraca podstawowe statusy dokumentu typu: typ dokumentu, stan fiskaln
     "api_key": "pc0hv61itbxbhtXYujsfdjer774kfsdasd",
     "data": {
         "doc_ref": "ZK 151/01/2018"
+}
+````
+
+### `document/get` - pobranie informacji o dokumencie.
+Wywołanie zwraca podstawowe podstawowe dane o dokumencie sprzedaży. Za pomocą wywołania można pobrać informację na temat paragonów, faktur zakupu oraz sprzedaży.
+
+* **URL**
+    
+    **document/get**
+    
+    Przykład:
+    
+    `http://127.0.0.1/api-subiekt-gt/public/api/document/get`
+
+* **Struktura danych**
+
+    | Nazwa | Typ | Domyślnie | Wymagane |Opis |
+    | --- | --- | --- | --- | --- |
+    |**api_key**| string | \- |**tak** | klucz api |
+    |**data**| array | | \- | **tak** | zawiera kolekcje danych dotyczących zamówienia |
+    |&nbsp;&nbsp;&nbsp;&nbsp;**doc_ref** | string |- | **tak** | numer dokumetu z subiekta |
+
+
+* **Przykładowa struktura**
+
+````
+{
+    "api_key": "pc0hv61itbxbhtXYujsfdjer774kfsdasd",
+    "data": {
+         "doc_ref": "FZ 3139/MAG/12/2017"
+    }
+}
+````
+
+* **Przykładowa odpowiedź**
+
+Gdy dokument zostanie odnaleziony w bazie Subiekta to przykładowa odpowiedź będzie wyglądać jak poniżej.
+
+````
+{
+    "state": "success",
+    "data": {
+        "products": [
+            {
+                "name": "SNOW PEAK Kubek DOUBLE WALL MUG 300 Folfing handle",
+                "code": "691688171597",
+                "qty": "1.0000",
+                "price": "139.3000"
+            },
+            {
+                "name": "SNOW PEAK Kubek DOUBLE WALL WARE H300",
+                "code": "691688720283",
+                "qty": "1.0000",
+                "price": "122.5100"
+            },
+            {
+                "name": "SNOW PEAK Pokrywka 300",
+                "code": "4960589171859",
+                "qty": "3.0000",
+                "price": "58.7800"
+            },
+            {
+                "name": "Koszty transportu",
+                "code": "111",
+                "qty": "1.0000",
+                "price": "20.0000"
+            }
+        ],
+        "fiscal_state": 0,
+        "accounting_state": 0,
+        "reference": "1302/MAG/2017",
+        "comments": "",
+        "customer": {
+            "ref_id": "762-147-05-85",
+            "company_name": null,
+            "tax_id": "762-147-05-85",
+            "fullname": "Waterfall",
+            "email": "",
+            "city": "Warszawa",
+            "post_code": "02-797",
+            "address": "Klimczaka 22 D/3 ",
+            "phone": "",
+            "is_company": true
+        },
+        "doc_ref": "FZ 3139/MAG/12/2017",
+        "doc_type": "FZ",
+        "amount": "340.5900",
+        "state": 1,
+        "date_of_delivery": null,
+        "is_exists": true,
+        "gt_id": 171820
+    }
 }
 ````
 
