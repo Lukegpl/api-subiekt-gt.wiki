@@ -175,7 +175,7 @@ W przypadku gdy zamówienie przewyższa stany dostępne magazynowe zostanie wyge
  
 
 ### `order/getpdf` - pobranie zamówienia w postaci dokumentu PDF.
-Wywołanie wysyła żądanie pobrania zamówienia w postaci PDF-u. Generacja przez Subiekt i pobranie dokumentu wymaga podania numeru zamówienia.  
+Wywołanie wysyła żądanie pobrania zamówienia w postaci PDF-u. Generacja przez Subiekt i pobranie dokumentu wymaga podania numeru zamówienia. Dane PDF zakodowane w Base64.
 
 * **URL**
     
@@ -413,6 +413,38 @@ Gdy dokument zostanie odnaleziony w bazie Subiekta to przykładowa odpowiedź b�
     }
 }
 ````
+
+
+### `document/getpdf` - pobranie zamówienia w postaci dokumentu PDF.
+Wywołanie wysyła żądanie pobrania zamówienia w postaci PDF-u. Generacja przez Subiekt i pobranie dokumentu wymaga podania numeru zamówienia.  
+
+* **URL**
+    
+    **document/getpdf**
+    
+    Przykład:
+    
+    `http://127.0.0.1/api-subiekt-gt/public/api/document/getpdf`
+
+* **Struktura danych**
+
+    | Nazwa | Typ | Domyślnie | Wymagane |Opis |
+    | --- | --- | --- | --- | --- |
+    |**api_key**| string | \- |**tak** | klucz api |
+    |**data**| array | | \- | **tak** | zawiera kolekcje danych dotyczących zamówienia |
+    |&nbsp;&nbsp;&nbsp;&nbsp;**doc_ref** | string |- | **tak** | numer dokumentu z subiekta |
+
+
+* **Przykładowa struktura**
+
+````
+{
+    "api_key": "pc0hv61itbxbhtXYujsfdjer774kfsdasd",
+    "data": {
+        "doc_ref": "ZK 151/01/2018"
+}
+````
+
 
 ## Towar 
 
