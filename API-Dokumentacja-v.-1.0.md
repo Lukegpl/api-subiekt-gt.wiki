@@ -204,8 +204,10 @@ Wywołanie wysyła żądanie pobrania zamówienia w postaci PDF-u. Generacja prz
 }
 ````
 
-### `order/get` - pobranie informacji o dokumencie.
-Wywołanie zwraca podstawowe zwraca cały obiekt dokumentu. Jest to cały obiekt API nie z Subiekta GT. Ilość danych jest ograniczona.
+### `order/get` - pobranie informacji o zamówieniu.
+Wywołanie zwraca podstawowe informację o zamówieniu. 
+
+Jest to cały obiekt **API** nie z Subiekta GT. Ilość danych jest ograniczona.
 
 * **URL**
     
@@ -321,6 +323,8 @@ Wywołanie zwraca podstawowe statusy dokumentu typu: typ dokumentu, stan fiskaln
 ### `document/get` - pobranie informacji o dokumencie.
 Wywołanie zwraca podstawowe podstawowe dane o dokumencie sprzedaży. Za pomocą wywołania można pobrać informację na temat paragonów, faktur zakupu oraz sprzedaży.
 
+Jest to cały obiekt **API** nie z Subiekta GT. Ilość danych jest ograniczona.
+
 * **URL**
     
     **document/get**
@@ -412,6 +416,114 @@ Gdy dokument zostanie odnaleziony w bazie Subiekta to przykładowa odpowiedź b�
 
 ## Towar 
 
+### `product/add` - utworzenie produktu w bazie towarowej.
+
+* **URL**
+    
+    **product/add**
+    
+    Przykład:
+    
+    `http://127.0.0.1/api-subiekt-gt/public/api/product/add`
+
+* **Struktura danych**
+
+    | Nazwa | Typ | Domyślnie | Wymagane |Opis |
+    | --- | --- | --- | --- | --- |
+    |**api_key**| string | \- |**tak** | klucz api |
+    |**data**| array | | \- | **tak** | zawiera kolekcje danych dotyczących zamówienia |
+   |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**code** | varchar(20) | \- | **tak** | symbol produktu |
+    |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**ean** | varchar(13) | \- | nie | ean13 \- dodawany do kolekcji kodów kreskowych |
+    |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**price** | float | \- | **tak** | ostateczna cena produktu |
+    |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**price_before_discount** | float | \- | nie | cena produktu przed rabatem |
+    |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**name** | string | \- | **tak** | nazwa produktu |
+    |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**id_store** | int | 1 | nie | identyfikator magazynu subiekta z którego ma być zrobiona sprzedaż|
+
+
+* **Przykładowa struktura**
+
+````
+{
+    "api_key": "pc0hv61itbxbhtXYujsfdjer774kfsdasd",
+    "data": {
+           "name": "LEKI Rękawice FUSE S MF TOUCH r.9 black",
+           "code": "4028173073672",
+           "qty": "1.0000",
+           "price": "415.6500"
+
+    }
+}
+````
+
+### `product/get` - aktualizacja produktu.
+Aktualizacje można wykonać jedynie na nazwie, eanie, cenach.
+
+* **URL**
+    
+    **product/get**
+    
+    Przykład:
+    
+    `http://127.0.0.1/api-subiekt-gt/public/api/product/get`
+
+* **Struktura danych**
+
+    | Nazwa | Typ | Domyślnie | Wymagane |Opis |
+    | --- | --- | --- | --- | --- |
+    |**api_key**| string | \- |**tak** | klucz api |
+    |**data**| array | | \- | **tak** | zawiera kolekcje danych dotyczących zamówienia |
+   |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**code** | varchar(20) | \- | **tak** | symbol produktu |
+    |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**ean** | varchar(13) | \- | nie | ean13 \- dodawany do kolekcji kodów kreskowych |
+    |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**price** | float | \- | **tak** | ostateczna cena produktu |
+    |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**price_before_discount** | float | \- | nie | cena produktu przed rabatem |
+    |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**name** | string | \- | **tak** | nazwa produktu |
+    |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**id_store** | int | 1 | nie | identyfikator magazynu subiekta z którego ma być zrobiona sprzedaż|
+
+
+* **Przykładowa struktura**
+
+````
+{
+    "api_key": "pc0hv61itbxbhtXYujsfdjer774kfsdasd",
+    "data": {
+           "name": "LEKI Rękawice FUSE S MF TOUCH r.9 black",
+           "code": "4028173073672",
+           "qty": "1.0000",
+           "price": "415.6500"
+
+    }
+}
+````
+
+### `product/get` - pobiera podstawowe dane z kartoteki towarowej.
+
+
+* **URL**
+    
+    **product/get**
+    
+    Przykład:
+    
+    `http://127.0.0.1/api-subiekt-gt/public/api/product/get`
+
+* **Struktura danych**
+
+    | Nazwa | Typ | Domyślnie | Wymagane |Opis |
+    | --- | --- | --- | --- | --- |
+    |**api_key**| string | \- |**tak** | klucz api |
+    |**data**| array | | \- | **tak** | zawiera kolekcje danych dotyczących zamówienia |
+   |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**code** | varchar(20) | \- | **tak** | symbol produktu |
+  
+* **Przykładowa struktura**
+
+````
+{
+    "api_key": "pc0hv61itbxbhtXYujsfdjer774kfsdasd",
+    "data": {
+           "code": "4028173073672"
+    }
+}
+````
 
 
 ## Kontrahenci
